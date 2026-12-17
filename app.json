@@ -1,7 +1,8 @@
 {
   "expo": {
     "name": "habit-hero",
-    "slug": "habit-hero",
+    "slug": "itay",
+    "owner": "itayyuriks-team",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -29,7 +30,7 @@
       "supabaseUrl": "https://lwqhegxtwejlhazyhkps.supabase.co",
       "supabaseAnonKey": "sb_publishable_hPpaVYT_RLGO8O0nN4AC7w_8WrGDq1N",
       "eas": {
-        "projectId": "8377916e-7bc5-4e82-9f4c-d81a661a661"
+        "projectId": "8377916e-7bc5-4e82-9f4c-d81a6618c3f1"
       }
     }
   }
