@@ -7,7 +7,7 @@
       }
     },
     "production": {
-      "distribution": "public",
+      "distribution": "internal",
       "android": {
         "gradleCommand": ":app:assembleRelease"
       }
