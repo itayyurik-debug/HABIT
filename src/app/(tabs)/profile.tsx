@@ -75,7 +75,7 @@ export default function ProfileScreen() {
           {/* Avatar */}
           <View style={styles.avatarContainer}>
             <Image
-              source={require('../../assets/images/favicon.png')}
+              source={require('../../../assets/favicon.png')}
               style={styles.avatar}
             />
             <View style={styles.avatarBorder}>
