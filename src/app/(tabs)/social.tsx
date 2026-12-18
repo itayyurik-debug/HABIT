@@ -20,7 +20,7 @@ export default function SocialScreen() {
 
     try {
       const { data: profile, error } = await supabase
-        .from('user_profiles')
+        .from('profiles')
         .select('friends')
         .eq('user_id', user.id)
         .single();
@@ -55,7 +55,7 @@ export default function SocialScreen() {
     setIsLoading(true);
     try {
       const { data, error } = await supabase
-        .from('user_profiles')
+        .from('profiles')
         .select('user_id, username')
         .ilike('username', `%${query}%`);
 
@@ -97,7 +97,7 @@ export default function SocialScreen() {
 
     // Get current friends for user
     const { data: userProfile } = await supabase
-      .from('user_profiles')
+      .from('profiles')
       .select('friends')
       .eq('user_id', user.id)
       .single();
@@ -105,13 +105,13 @@ export default function SocialScreen() {
     const currentFriends = userProfile?.friends || [];
 
     await supabase
-      .from('user_profiles')
+      .from('profiles')
       .update({ friends: [...currentFriends, senderId] })
       .eq('user_id', user.id);
 
     // Get current friends for sender
     const { data: senderProfile } = await supabase
-      .from('user_profiles')
+      .from('profiles')
       .select('friends')
       .eq('user_id', senderId)
       .single();
@@ -119,7 +119,7 @@ export default function SocialScreen() {
     const senderFriends = senderProfile?.friends || [];
 
     await supabase
-      .from('user_profiles')
+      .from('profiles')
       .update({ friends: [...senderFriends, user.id] })
       .eq('user_id', senderId);
 

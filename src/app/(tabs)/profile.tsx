@@ -25,7 +25,7 @@ export default function ProfileScreen() {
 
     try {
       const { data: profile, error } = await supabase
-        .from('user_profiles')
+        .from('profiles')
         .select('*')
         .eq('user_id', user.id)
         .single();
@@ -56,7 +56,7 @@ export default function ProfileScreen() {
   const saveProfile = async () => {
     if (!user) return;
     await supabase
-      .from('user_profiles')
+      .from('profiles')
       .update({
         username: profileData.username,
         avatar_color: profileData.avatarColor,

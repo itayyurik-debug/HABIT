@@ -43,7 +43,7 @@ export default function HabitsScreen() {
 
     try {
       const { data: profile, error } = await supabase
-        .from('user_profiles')
+        .from('profiles')
         .select('*')
         .eq('user_id', user.id)
         .single();
@@ -92,7 +92,7 @@ export default function HabitsScreen() {
 
     try {
       await supabase
-        .from('user_profiles')
+        .from('profiles')
         .update({
           'life_areas.habits': habits.map(h =>
             h.id === habitId ? updatedHabit : h
@@ -122,7 +122,7 @@ export default function HabitsScreen() {
       const xpAward = 100;
       try {
         await supabase
-          .from('user_profiles')
+          .from('profiles')
           .update({ 'weekStats.totalXP': (weekData.totalXP || 0) + xpAward })
           .eq('user_id', user!.id);
 
