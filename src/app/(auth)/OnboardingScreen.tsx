@@ -11,6 +11,7 @@ import {
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useAuth } from '../../hooks/useAuth';
+import { supabase } from '../../services/supabase';
 import { router } from 'expo-router';
 import ErrorBoundary from '../../components/ErrorBoundary';
 import Constants from 'expo-constants';
@@ -111,27 +112,22 @@ export default function OnboardingScreen() {
 
   const saveOnboardingData = async () => {
     try {
-      // Save to Supabase profiles table
-      await fetch('https://lwqhegxtwejlhazyhkps.supabase.co/rest/v1/profiles', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY}`,
-        },
-        body: JSON.stringify({
-          id: user?.uid,
+      if (!user) return;
+      // Save to Supabase profiles table using supabase client
+      const { error } = await supabase
+        .from('profiles')
+        .upsert({
+          user_id: user.id,
+          username: username,
           display_name: username,
-          username: username.toLowerCase().replace(/\s+/g, ''),
-          avatar_url: `/assets/avatars/${avatar}.png`,
-          selected_avatar_id: avatar,
-          onboarding_completed: false,
-          total_xp: 0,
-          level: 1,
-          streak: 0,
-          created_at: new Date().toISOString(),
+          selected_avatar: avatar,
+          onboarding_completed: true,
           updated_at: new Date().toISOString(),
-        }),
-      });
+        });
+
+      if (error) {
+        console.error('Error saving profile:', error);
+      }
 
       // Save to AsyncStorage for quick access
       await AsyncStorage.setItem('onboardingCompleted', 'true');
@@ -156,7 +152,7 @@ export default function OnboardingScreen() {
         <View style={styles.container}>
           <Text style={styles.sectionTitle}>בחר שם משתמש</Text>
           <TextInput
-            placeholder="לדוגמה: @alex_hero"
+            placeholder="לדוגמה: alex_hero"
             placeholderTextColor="#94a3b8"
             value={username}
             onChangeText={setUsername}
@@ -164,7 +160,11 @@ export default function OnboardingScreen() {
             autoCapitalize="none"
             autoComplete="username"
           />
-          <TouchableOpacity style={styles.nextBtn} onPress={() => setStep('username')}>
+          <TouchableOpacity
+            style={[styles.nextBtn, !username.trim() && { opacity: 0.5 }]}
+            onPress={nextStep}
+            disabled={!username.trim()}
+          >
             <Text style={styles.nextBtnText}>המשך ←</Text>
           </TouchableOpacity>
         </View>
@@ -191,7 +191,7 @@ export default function OnboardingScreen() {
               </TouchableOpacity>
             ))}
           </View>
-          <TouchableOpacity style={styles.nextBtn} onPress={() => setStep('life-areas')}>
+          <TouchableOpacity style={styles.nextBtn} onPress={nextStep}>
             <Text style={styles.nextBtnText}>המשך ←</Text>
           </TouchableOpacity>
         </View>
@@ -286,7 +286,9 @@ export default function OnboardingScreen() {
           <Text style={{ color: '#64748b', fontSize: 16, textAlign: 'center', marginBottom: 32 }}>
             ההרגלים שלך יעקבו אחר הצמיחה שלך לאורך הזמן
           </Text>
-          <TouchableOpacity style={styles.nextBtn} onPress={() => setStep('complete')}>המשך</TouchableOpacity>
+          <TouchableOpacity style={styles.nextBtn} onPress={handleDone}>
+            <Text style={styles.nextBtnText}>התחל לעבוד ←</Text>
+          </TouchableOpacity>
         </View>
       )}
     </ErrorBoundary>
