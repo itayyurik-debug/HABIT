@@ -12,5 +12,9 @@
         "gradleCommand": ":app:assembleRelease"
       }
     }
+  },
+  "env": {
+    "EXPO_PUBLIC_SUPABASE_URL": "https://lwqhegxtwejlhazyhkps.supabase.co",
+    "EXPO_PUBLIC_SUPABASE_ANON_KEY": "sb_publishable_hPpaVYT_RLGO8O0nN4AC7w_8WrGDq1N"
   }
 }

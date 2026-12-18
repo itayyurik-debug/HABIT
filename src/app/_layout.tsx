@@ -1,6 +1,7 @@
+import React, { useEffect } from 'react';
 import { Stack } from 'expo-router';
-import { useEffect } from 'react';
-import { I18nManager } from 'react-native';
+import { I18nManager, View, Text } from 'react-native';
+import ErrorBoundary from '../components/ErrorBoundary';
 
 export default function RootLayout() {
   useEffect(() => {
@@ -16,9 +17,17 @@ export default function RootLayout() {
   }, []);
 
   return (
-    <Stack screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="(auth)" />
-      <Stack.Screen name="(tabs)" />
-    </Stack>
+    <ErrorBoundary fallback={
+      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#0f172a', padding: 20 }}>
+        <Text style={{ color: '#f1f5f9', fontSize: 18, fontWeight: 'bold', marginBottom: 8 }}>שגיאת מערכת</Text>
+        <Text style={{ color: '#94a3b8', fontSize: 14, textAlign: 'center' }}>אירעה שגיאה בטעינת האפליקציה.</Text>
+      </View>
+    }>
+      <Stack screenOptions={{ headerShown: false }}>
+        <Stack.Screen name="index" />
+        <Stack.Screen name="(auth)" />
+        <Stack.Screen name="(tabs)" />
+      </Stack>
+    </ErrorBoundary>
   );
 }
