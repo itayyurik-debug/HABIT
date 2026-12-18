@@ -41,11 +41,11 @@ export default function OnboardingScreen() {
   useEffect(() => {
     // Load avatar options from assets or use defaults
     const avatars = [
-      { id: 'hero1', name: 'Hero 1', image: require('../../assets/avatars/hero1.png') },
-      { id: 'hero2', name: 'Hero 2', image: require('../../assets/avatars/hero2.png') },
-      { id: 'hero3', name: 'Hero 3', image: require('../../assets/avatars/hero3.png') },
-      { id: 'hero4', name: 'Hero 4', image: require('../../assets/avatars/hero4.png') },
-    ];
+  { id: 'hero1', name: 'Hero 1', emoji: '🦁', color: '#f59e0b' },
+  { id: 'hero2', name: 'Hero 2', emoji: '🚀', color: '#3b82f6' },
+  { id: 'hero3', name: 'Hero 3', emoji: '🌿', color: '#10b981' },
+  { id: 'hero4', name: 'Hero 4', emoji: '⚡', color: '#8b5cf6' },
+];
     setAvatarOptions(avatars);
 
     // Check if onboarding was completed
