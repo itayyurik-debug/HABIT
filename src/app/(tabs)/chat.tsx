@@ -111,7 +111,7 @@ export default function ChatScreen() {
           placeholder="הקלד הודעה..."
           placeholderTextColor="#94a3b8"
           value={newMessage}
-          onChangeText=setNewMessage
+          onChangeText={setNewMessage}
           style={styles.input}
           returnKeyType="send"
           onSubmit={() => sendMessage()}
